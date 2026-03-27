@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}로그 조회 — 관리자{% endblock %}
+
+{% block content %}
+<div class="card admin-card">
+    <header class="timer-header">
+        <span class="greeting">시스템 로그</span>
+        <div class="header-actions">
+            <a href="{{ url_for('admin_panel') }}" class="btn btn-sm btn-outline">관리자 패널</a>
+            <a href="{{ url_for('timer') }}" class="btn btn-sm btn-outline">타이머</a>
+        </div>
+    </header>
+
+    {# ── 로그 목록 (표 형태) ─────────────────────────────────── #}
+    {% if logs %}
+    <table class="user-table log-table">
+        <thead>
+            <tr>
+                <th>시각</th>
+                <th>레벨</th>
+                <th>사용자</th>
+                <th>내용</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            {# 로그 형식: [시각] [레벨] [사용자] 메시지 #}
+            {% set parts = log.split('] ') %}
+            {% if parts|length >= 3 %}
+            <tr class="log-row log-{{ parts[1].strip('[]')|lower }}">
+                <td class="log-time">{{ parts[0].strip('[]') }}</td>
+                <td><span class="badge badge-log-{{ parts[1].strip('[]')|lower }}">{{ parts[1].strip('[]') }}</span></td>
+                <td>{{ parts[2].strip('[]') }}</td>
+                <td>{{ parts[3:] | join('] ') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">{{ log }}</td></tr>
+            {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">로그가 없습니다.</p>
+    {% endif %}
+</div>
+{% endblock %}

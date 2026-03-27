@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}마이페이지 — {{ display_name }}{% endblock %}
+
+{% block content %}
+<div class="card mypage-card">
+    <header class="timer-header">
+        <span class="greeting">마이페이지</span>
+        <div class="header-actions">
+            <a href="{{ url_for('timer') }}" class="btn btn-sm btn-outline">타이머</a>
+            <a href="{{ url_for('history') }}" class="btn btn-sm btn-outline">기록</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline">로그아웃</a>
+        </div>
+    </header>
+
+    {# ── 사용자 정보 요약 ─────────────────────────────────────── #}
+    <section class="mypage-section">
+        <h2>내 정보</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">아이디</span>
+                <span class="info-value">{{ username }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">닉네임</span>
+                <span class="info-value">{{ display_name }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">기본 타이머</span>
+                <span class="info-value">
+                    {% set total = settings.default_timer_minutes * 60 + settings.get('default_timer_seconds', 0) %}
+                    {% if total > 0 %}
+                        {% if settings.default_timer_minutes > 0 %}{{ settings.default_timer_minutes }}분{% endif %}
+                        {% if settings.get('default_timer_seconds', 0) > 0 %} {{ settings.get('default_timer_seconds', 0) }}초{% endif %}
+                        (카운트다운)
+                    {% else %}
+                        스톱워치 모드
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </section>
+
+    {# ── 사용 통계 요약 ──────────────────────────────────────── #}
+    <section class="mypage-section">
+        <h2>사용 통계</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value">{{ stats.total_count }}</div>
+                <div class="stat-label">총 기록 수</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ "%d:%02d:%02d"|format(stats.total_seconds // 3600, (stats.total_seconds % 3600) // 60, stats.total_seconds % 60) }}</div>
+                <div class="stat-label">총 누적 시간</div>
+            </div>
+        </div>
+    </section>
+
+    {# ── 최근 기록 (최대 5건) ─────────────────────────────────── #}
+    <section class="mypage-section">
+        <h2>최근 기록</h2>
+        {% if recent_records %}
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>시작</th>
+                    <th>시간</th>
+                    <th>카테고리</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in recent_records %}
+                <tr>
+                    <td>{{ r.start_time[:16] | replace("T", " ") }}</td>
+                    <td>{{ "%d:%02d:%02d"|format(r.duration_sec // 3600, (r.duration_sec % 3600) // 60, r.duration_sec % 60) }}</td>
+                    <td>{{ r.category or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('history') }}" class="view-all-link">전체 기록 보기</a>
+        {% else %}
+        <p class="text-muted">아직 기록이 없습니다.</p>
+        {% endif %}
+    </section>
+
+    {# ── 닉네임 변경 ─────────────────────────────────────────── #}
+    <section class="mypage-section">
+        <h2>닉네임 변경</h2>
+        <form method="POST" action="{{ url_for('mypage_nickname') }}">
+            <div class="input-row">
+                <input type="text" name="nickname" value="{{ settings.nickname }}"
+                       placeholder="닉네임 (비우면 아이디 사용)" maxlength="20">
+                <button type="submit" class="btn btn-sm">변경</button>
+            </div>
+        </form>
+    </section>
+
+    {# ── 기본 타이머 설정 (초 단위 지원) ─────────────────────── #}
+    <section class="mypage-section">
+        <h2>기본 타이머 시간</h2>
+        <form method="POST" action="{{ url_for('mypage_default_timer') }}">
+            <div class="input-row">
+                <input type="number" name="default_timer_minutes"
+                       value="{{ settings.default_timer_minutes }}"
+                       min="0" max="1440" placeholder="분">
+                <span class="time-separator">:</span>
+                <input type="number" name="default_timer_seconds"
+                       value="{{ settings.get('default_timer_seconds', 0) }}"
+                       min="0" max="59" placeholder="초">
+                <button type="submit" class="btn btn-sm">저장</button>
+            </div>
+            <p class="setting-hint">분과 초 모두 0으로 설정하면 스톱워치 모드가 기본값이 됩니다.</p>
+        </form>
+    </section>
+
+    {# ── 비밀번호 변경 ────────────────────────────────────────── #}
+    <section class="mypage-section">
+        <h2>비밀번호 변경</h2>
+        <form method="POST" action="{{ url_for('mypage_password') }}">
+            <div class="form-group">
+                <label for="current_password">현재 비밀번호</label>
+                <input type="password" id="current_password" name="current_password" required>
+            </div>
+            <div class="form-group">
+                <label for="new_password">새 비밀번호 (4자 이상)</label>
+                <input type="password" id="new_password" name="new_password" required minlength="4">
+            </div>
+            <div class="form-group">
+                <label for="new_password_confirm">새 비밀번호 확인</label>
+                <input type="password" id="new_password_confirm" name="new_password_confirm" required minlength="4">
+            </div>
+            <button type="submit" class="btn btn-sm">변경</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

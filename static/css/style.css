@@ -1,0 +1,966 @@
+/* ── CSS 변수: 다크 모드 (기본) ───────────────────────────────── */
+:root {
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --bg-input: #0f172a;
+    --bg-stat: #0f172a;
+    --border: #334155;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --text-heading: #cbd5e1;
+    --text-display: #f8fafc;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --ring-bg: #334155;
+    --ring-fg: #3b82f6;
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* ── CSS 변수: 라이트 모드 ────────────────────────────────────── */
+[data-theme="light"] {
+    --bg-body: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-input: #f8fafc;
+    --bg-stat: #f1f5f9;
+    --border: #cbd5e1;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --text-heading: #334155;
+    --text-display: #0f172a;
+    --accent: #2563eb;
+    --accent-hover: #3b82f6;
+    --ring-bg: #e2e8f0;
+    --ring-fg: #2563eb;
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* ── 리셋 & 기본 ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg-body);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ── 컨테이너 & 카드 ─────────────────────────────────────────── */
+.container {
+    width: 100%;
+    max-width: 640px;
+    padding: 1rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 32px var(--shadow);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* ── 플래시 메시지 ────────────────────────────────────────────── */
+.flash-container {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 90vw;
+}
+
+.flash {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.flash-error   { background: #991b1b; color: #fecaca; }
+.flash-warning { background: #92400e; color: #fde68a; }
+.flash-info    { background: #1e40af; color: #bfdbfe; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 로그인 폼 ────────────────────────────────────────────────── */
+.login-card h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+}
+
+/* ── 버튼 ─────────────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.3s;
+    text-decoration: none;
+    color: #fff;
+    background: var(--accent);
+}
+
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.btn-sm      { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-green   { background: #16a34a; }
+.btn-yellow  { background: #ca8a04; }
+.btn-red     { background: #dc2626; }
+
+.btn kbd {
+    font-family: inherit;
+    font-size: 0.65rem;
+    font-weight: 400;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 0.7;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.register-link a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.login-card .btn {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* ── 테마 토글 아이콘 ─────────────────────────────────────────── */
+.theme-icon-light { display: none; }
+[data-theme="light"] .theme-icon-dark  { display: none; }
+[data-theme="light"] .theme-icon-light { display: inline; }
+
+/* ── 타이머 ───────────────────────────────────────────────────── */
+.timer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.greeting {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* ── 원형 타이머 링 ──────────────────────────────────────────── */
+.timer-ring-wrap {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 1.5rem;
+}
+
+.timer-ring {
+    width: 100%;
+    height: 100%;
+}
+
+.timer-ring-bg {
+    stroke: var(--ring-bg);
+    transition: stroke 0.3s;
+}
+
+.timer-ring-fg {
+    stroke: var(--ring-fg);
+    transition: stroke-dashoffset 0.15s linear, stroke 0.3s;
+}
+
+.timer-ring-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-display {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    color: var(--text-display);
+    transition: color 0.3s;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.timer-input-group {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+}
+
+.timer-input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.input-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-row input {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: background 0.3s, border-color 0.2s;
+}
+
+.input-row input:focus {
+    border-color: var(--accent);
+}
+
+.time-separator {
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 0 0.15rem;
+}
+
+.timer-input-group select {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.timer-input-group select:focus {
+    border-color: var(--accent);
+}
+
+.mode-label {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ── 헤더 액션 ────────────────────────────────────────────────── */
+.header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* ── 관리자 패널 ──────────────────────────────────────────────── */
+.admin-card {
+    max-width: 100%;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.user-table th,
+.user-table td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.user-table th {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: #334155;
+    color: #94a3b8;
+}
+
+.badge-admin {
+    background: #1e3a5f;
+    color: #60a5fa;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.admin-section {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+}
+
+.admin-section h2 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-heading);
+}
+
+.admin-section select {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.admin-section select:focus {
+    border-color: var(--accent);
+}
+
+/* ── 관리자 확장: 차단 배지, 로그 테이블 ──────────────────────── */
+.badge-blocked {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+.badge-active {
+    background: #14532d;
+    color: #86efac;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.user-link {
+    color: var(--accent-hover);
+    text-decoration: none;
+}
+
+.user-link:hover {
+    text-decoration: underline;
+}
+
+.log-table td {
+    font-size: 0.8rem;
+    word-break: break-word;
+}
+
+.log-time {
+    white-space: nowrap;
+}
+
+.badge-log-info  { background: #1e3a5f; color: #60a5fa; }
+.badge-log-warn  { background: #713f12; color: #fde68a; }
+.badge-log-error { background: #7f1d1d; color: #fca5a5; }
+.badge-log-admin { background: #3b0764; color: #d8b4fe; }
+
+/* ── 에러 페이지 ──────────────────────────────────────────────── */
+.error-card {
+    text-align: center;
+}
+
+.error-card h1 {
+    font-size: 4rem;
+    color: #dc2626;
+    margin-bottom: 0.5rem;
+}
+
+.error-card p {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+/* ── 히스토리 페이지 ─────────────────────────────────────────── */
+.history-card {
+    max-width: 100%;
+}
+
+.stats-section,
+.records-section {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+}
+
+.stats-section h2,
+.stats-section h3,
+.records-section h2 {
+    font-size: 1rem;
+    color: var(--text-heading);
+    margin-bottom: 0.75rem;
+}
+
+.stats-section h3 {
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-box {
+    flex: 1;
+    background: var(--bg-stat);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    transition: background 0.3s;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* ── 마이페이지 ──────────────────────────────────────────────── */
+.mypage-card {
+    max-width: 100%;
+}
+
+.mypage-section {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.mypage-section h2 {
+    font-size: 1rem;
+    color: var(--text-heading);
+    margin-bottom: 0.75rem;
+}
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-stat);
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.info-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.setting-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+}
+
+.view-all-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.view-all-link:hover {
+    text-decoration: underline;
+}
+
+.mypage-section .form-group {
+    margin-bottom: 0.75rem;
+}
+
+.mypage-section .form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.mypage-section .form-group input {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.mypage-section .form-group input:focus {
+    border-color: var(--accent);
+}
+
+/* ── 알림 배너 (fallback) ─────────────────────────────────────── */
+.notify-banner {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 200;
+    background: #1e40af;
+    color: #bfdbfe;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    max-width: 320px;
+}
+
+.notify-banner.visible {
+    transform: translateX(0);
+}
+
+.notify-banner strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+}
+
+.notify-banner span {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+/* ── 공지 배너 (로그인 시 표시) ──────────────────────────────── */
+.notice-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 360px;
+}
+
+.notice-banner {
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    box-shadow: 0 4px 16px var(--shadow);
+    transform: translateX(120%);
+    transition: transform 0.3s ease, background 0.3s;
+}
+
+.notice-banner.visible {
+    transform: translateX(0);
+}
+
+.notice-content {
+    flex: 1;
+}
+
+.notice-content strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--accent-hover);
+    margin-bottom: 0.2rem;
+}
+
+.notice-content span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-heading);
+    line-height: 1.4;
+}
+
+.notice-content small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+}
+
+.notice-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.notice-close:hover {
+    color: var(--text-primary);
+}
+
+.notice-dismiss-all {
+    align-self: flex-end;
+    margin-bottom: 0.25rem;
+}
+
+/* ── 공지 관리 페이지 ────────────────────────────────────────── */
+.notice-msg-cell {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-section textarea {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    resize: vertical;
+    transition: background 0.3s;
+}
+
+.admin-section textarea:focus {
+    border-color: var(--accent);
+}
+
+.admin-section .form-group {
+    margin-bottom: 0.75rem;
+}
+
+.admin-section .form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.admin-section .form-group input {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.admin-section .form-group input:focus {
+    border-color: var(--accent);
+}
+
+/* ── 카운트다운 종료 효과 ─────────────────────────────────────── */
+.timer-display.finished {
+    color: #f87171;
+    animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+.timer-ring-fg.finished-ring {
+    stroke: #f87171;
+}
+
+/* ── 특정 시간 패턴 감지 시 시각 효과 (예: 11.11, 22.22) ──────── */
+.timer-display.special-time {
+    color: #facc15;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+}
+
+@keyframes pulse {
+    from { opacity: 1; }
+    to   { opacity: 0.4; }
+}
+
+/* ── 누적 시간 랭킹 시스템 추가 — 랭킹 페이지 ────────────────── */
+
+/* 랭킹 카드: 관리자 패널과 같이 전체 너비 사용 */
+.ranking-card {
+    max-width: 100%;
+}
+
+/* 내 순위 요약 배너 */
+.my-rank-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-stat);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 0.85rem 1.25rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    transition: background 0.3s;
+}
+
+.my-rank-none {
+    border-color: var(--border);
+    color: var(--text-muted);
+}
+
+.my-rank-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.my-rank-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.my-rank-time {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    font-family: monospace;
+}
+
+/* 랭킹 테이블 — user-table 베이스에 추가 스타일 */
+.ranking-table .rank-time-cell {
+    font-family: monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.ranking-table .rank-updated {
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* 메달 배지 (상위 3명) */
+.rank-medal {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.rank-medal-gold   { color: #f59e0b; }
+.rank-medal-silver { color: #94a3b8; }
+.rank-medal-bronze { color: #b45309; }
+
+/* 순위 숫자 (4위 이하) */
+.rank-number {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* 상위 3명 행 강조 */
+.ranking-table tr.rank-gold   { background: rgba(245, 158, 11, 0.08); }
+.ranking-table tr.rank-silver { background: rgba(148, 163, 184, 0.08); }
+.ranking-table tr.rank-bronze { background: rgba(180, 83, 9, 0.08); }
+
+/* 내 행 강조 (테두리) */
+.ranking-table tr.my-row td:first-child {
+    border-left: 3px solid var(--accent);
+}
+
+/* 내 항목 배지 */
+.badge-me {
+    background: #1e3a5f;
+    color: #60a5fa;
+}
+
+/* ── 반응형: 모바일 (<= 480px) ────────────────────────────────── */
+@media (max-width: 480px) {
+    .card {
+        padding: 1.5rem 1rem;
+        border-radius: 12px;
+    }
+
+    .timer-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .header-actions .btn {
+        flex: 1;
+        text-align: center;
+        min-width: 0;
+        justify-content: center;
+    }
+
+    .timer-ring-wrap {
+        width: 200px;
+        height: 200px;
+    }
+
+    .timer-display {
+        font-size: 2.2rem;
+    }
+
+    .timer-controls {
+        flex-wrap: wrap;
+    }
+
+    .timer-controls .btn {
+        flex: 1 1 calc(50% - 0.25rem);
+        justify-content: center;
+    }
+
+    .timer-controls .btn kbd {
+        display: none;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        flex-direction: column;
+    }
+
+    .user-table {
+        font-size: 0.8rem;
+    }
+
+    .user-table th,
+    .user-table td {
+        padding: 0.4rem 0.5rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .notice-container {
+        max-width: calc(100vw - 2rem);
+        left: 1rem;
+        right: 1rem;
+    }
+}
+
+/* ── 반응형: 태블릿 (481~768px) ───────────────────────────────── */
+@media (min-width: 481px) and (max-width: 768px) {
+    .timer-ring-wrap {
+        width: 220px;
+        height: 220px;
+    }
+
+    .timer-display {
+        font-size: 2.5rem;
+    }
+
+    .timer-controls .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}

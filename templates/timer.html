@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}타이머 — {{ username }}{% endblock %}
+
+{% block content %}
+<div class="card timer-card">
+    <header class="timer-header">
+        <span class="greeting">{{ display_name }}님</span>
+        <div class="header-actions">
+            <button class="btn btn-sm btn-outline" onclick="toggleTheme()" title="테마 전환">
+                <span class="theme-icon-dark">&#9790;</span>
+                <span class="theme-icon-light">&#9728;</span>
+            </button>
+            <a href="{{ url_for('mypage') }}" class="btn btn-sm btn-outline">마이페이지</a>
+            <a href="{{ url_for('history') }}" class="btn btn-sm btn-outline">기록</a>
+            {# 누적 시간 랭킹 시스템 추가 — 랭킹 페이지 링크 #}
+            <a href="{{ url_for('ranking') }}" class="btn btn-sm btn-outline">랭킹</a>
+            {% if is_admin %}
+            <a href="{{ url_for('admin_panel') }}" class="btn btn-sm btn-outline">계정 관리</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline">로그아웃</a>
+        </div>
+    </header>
+
+    {# ── 원형 타이머 ──────────────────────────────────────────── #}
+    <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 200 200">
+            <circle class="timer-ring-bg" cx="100" cy="100" r="90"
+                    fill="none" stroke-width="6"/>
+            <circle id="timer-ring-progress" class="timer-ring-fg" cx="100" cy="100" r="90"
+                    fill="none" stroke-width="6"
+                    stroke-dasharray="565.49" stroke-dashoffset="0"
+                    stroke-linecap="round" transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="timer-ring-inner">
+            <div id="display" class="timer-display">00:00:00</div>
+        </div>
+    </div>
+
+    <div class="timer-controls">
+        <button id="btn-start" class="btn btn-green" onclick="timerStart()">
+            시작 <kbd>Space</kbd>
+        </button>
+        <button id="btn-pause" class="btn btn-yellow" onclick="timerPause()" disabled>
+            일시정지 <kbd>Space</kbd>
+        </button>
+        <button id="btn-stop" class="btn btn-red" onclick="timerStop()">정지 &amp; 저장</button>
+        <button id="btn-reset" class="btn btn-red btn-outline" onclick="timerReset()">
+            초기화 <kbd>R</kbd>
+        </button>
+    </div>
+
+    <div class="timer-input-group">
+        <label for="category">카테고리 (선택)</label>
+        <select id="category">
+            <option value="">선택 안 함</option>
+            <option value="공부">공부</option>
+            <option value="운동">운동</option>
+            <option value="독서">독서</option>
+            <option value="업무">업무</option>
+            <option value="기타">기타</option>
+        </select>
+    </div>
+
+    {# 초 단위 지원 추가: 분 + 초 입력 필드 #}
+    <div class="timer-input-group">
+        <label>타이머 설정 (분 : 초)</label>
+        <div class="input-row">
+            <input type="number" id="timer-minutes" min="0" max="1440" value="0" placeholder="분">
+            <span class="time-separator">:</span>
+            <input type="number" id="timer-seconds" min="0" max="59" value="0" placeholder="초">
+            <button class="btn btn-outline" onclick="timerSetCountdown()">카운트다운 설정</button>
+        </div>
+    </div>
+
+    <div id="mode-label" class="mode-label">스톱워치 모드</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 초 단위 지원 추가: 분과 초를 모두 JS에 전달
+    const DEFAULT_TIMER_MINUTES = {{ default_timer_minutes }};
+    const DEFAULT_TIMER_SECONDS = {{ default_timer_seconds }};
+</script>
+<script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+{% endblock %}

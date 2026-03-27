@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}기록 — {{ username }}{% endblock %}
+
+{% block content %}
+<div class="card history-card">
+    <header class="timer-header">
+        <span class="greeting">{{ username }}님의 기록</span>
+        <div class="header-actions">
+            <a href="{{ url_for('timer') }}" class="btn btn-sm btn-outline">타이머</a>
+            {% if is_admin %}
+            <a href="{{ url_for('admin_panel') }}" class="btn btn-sm btn-outline">계정 관리</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline">로그아웃</a>
+        </div>
+    </header>
+
+    {# ── 통계 요약 ──────────────────────────────────────────────── #}
+    <section class="stats-section">
+        <h2>통계</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value">{{ stats.total_count }}</div>
+                <div class="stat-label">총 기록 수</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ "%d:%02d:%02d"|format(stats.total_seconds // 3600, (stats.total_seconds % 3600) // 60, stats.total_seconds % 60) }}</div>
+                <div class="stat-label">총 누적 시간</div>
+            </div>
+        </div>
+
+        {# ── 카테고리별 통계 ────────────────────────────────────── #}
+        {% if stats.by_category %}
+        <h3>카테고리별</h3>
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>카테고리</th>
+                    <th>횟수</th>
+                    <th>시간</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat, data in stats.by_category.items() %}
+                <tr>
+                    <td>{{ cat }}</td>
+                    <td>{{ data.count }}회</td>
+                    <td>{{ "%d:%02d:%02d"|format(data.seconds // 3600, (data.seconds % 3600) // 60, data.seconds % 60) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </section>
+
+    {# ── 최근 기록 목록 ─────────────────────────────────────────── #}
+    <section class="records-section">
+        <h2>최근 기록</h2>
+        {% if records %}
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>시작</th>
+                    <th>종료</th>
+                    <th>시간</th>
+                    <th>카테고리</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.start_time[:16] | replace("T", " ") }}</td>
+                    <td>{{ r.end_time[:16] | replace("T", " ") }}</td>
+                    <td>{{ "%d:%02d:%02d"|format(r.duration_sec // 3600, (r.duration_sec % 3600) // 60, r.duration_sec % 60) }}</td>
+                    <td>{{ r.category or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">아직 기록이 없습니다. 타이머를 사용해보세요!</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

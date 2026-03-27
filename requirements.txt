@@ -1,0 +1,9 @@
+# deploy for Render — 의존성 목록
+# Render 빌드 시: pip install -r requirements.txt
+
+# 웹 프레임워크
+Flask>=2.3.0
+
+# deploy for Render: production WSGI 서버
+# gunicorn이 app.py 대신 Flask 앱을 실행함
+gunicorn>=21.0.0

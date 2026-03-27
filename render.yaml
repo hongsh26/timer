@@ -1,0 +1,37 @@
+# deploy for Render — Render 자동 배포 설정 파일
+#
+# 사용 방법:
+#   1. GitHub에 이 파일을 포함하여 push
+#   2. Render 대시보드 → New → Blueprint → GitHub 저장소 연결
+#   3. Render가 이 파일을 읽어 서비스를 자동 구성함
+#
+# 또는 render.yaml 없이 대시보드에서 직접 설정 (README 참고)
+
+services:
+  - type: web
+    name: flask-timer-app
+    runtime: python
+    # deploy for Render: 의존성 설치 명령
+    buildCommand: pip install -r requirements.txt
+    # deploy for Render: gunicorn으로 Flask 앱 실행
+    # app:app = app.py 파일의 app 객체
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    # auto deploy support: main 브랜치 push 시 자동 재배포
+    autoDeploy: true
+    envVars:
+      # deploy for Render: Render가 자동으로 랜덤 SECRET_KEY를 생성·고정함
+      # (한 번 생성되면 재배포해도 같은 값 유지 → 세션 유지됨)
+      - key: SECRET_KEY
+        generateValue: true
+      # 배포 환경에서 debug 모드 비활성화
+      - key: FLASK_DEBUG
+        value: "false"
+      # deploy for Render: Persistent Disk 사용 시 아래 주석 해제 후 마운트 경로 입력
+      # - key: DATA_BASE_DIR
+      #   value: /data
+
+    # deploy for Render: Persistent Disk 설정 (월 $7, 데이터 영구 보존 시 활성화)
+    # disk:
+    #   name: flask-timer-data
+    #   mountPath: /data
+    #   sizeGB: 1

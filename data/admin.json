@@ -1,0 +1,74 @@
+[
+  {
+    "start_time": "2026-03-27T07:19:31.301Z",
+    "end_time": "2026-03-27T07:19:33.740Z",
+    "duration_sec": 2,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T07:19:41.959Z",
+    "end_time": "2026-03-27T07:19:44.399Z",
+    "duration_sec": 2,
+    "category": "독서"
+  },
+  {
+    "start_time": "2026-03-27T07:26:58.303Z",
+    "end_time": "2026-03-27T07:27:01.807Z",
+    "duration_sec": 3,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T07:40:50.232Z",
+    "end_time": "2026-03-27T07:41:50.240Z",
+    "duration_sec": 60,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T07:40:50.232Z",
+    "end_time": "2026-03-27T07:41:56.563Z",
+    "duration_sec": 60,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T07:48:57.627Z",
+    "end_time": "2026-03-27T07:49:27.630Z",
+    "duration_sec": 30,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T07:48:57.627Z",
+    "end_time": "2026-03-27T07:49:35.795Z",
+    "duration_sec": 30,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T07:48:57.627Z",
+    "end_time": "2026-03-27T07:49:38.421Z",
+    "duration_sec": 30,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T07:49:42.534Z",
+    "end_time": "2026-03-27T07:59:38.751Z",
+    "duration_sec": 596,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T08:06:25.630Z",
+    "end_time": "2026-03-27T08:06:31.551Z",
+    "duration_sec": 5,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T08:21:16.789Z",
+    "end_time": "2026-03-27T08:21:19.356Z",
+    "duration_sec": 2,
+    "category": ""
+  },
+  {
+    "start_time": "2026-03-27T08:21:29.783Z",
+    "end_time": "2026-03-27T08:21:30.988Z",
+    "duration_sec": 1,
+    "category": ""
+  }
+]

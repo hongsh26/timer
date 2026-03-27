@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}관리자 패널{% endblock %}
+
+{% block content %}
+<div class="card admin-card">
+    <header class="timer-header">
+        <span class="greeting">관리자 패널</span>
+        <div class="header-actions">
+            <a href="{{ url_for('admin_notices') }}" class="btn btn-sm btn-outline">공지 관리</a>
+            <a href="{{ url_for('admin_logs') }}" class="btn btn-sm btn-outline">로그 조회</a>
+            <a href="{{ url_for('timer') }}" class="btn btn-sm btn-outline">타이머</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline">로그아웃</a>
+        </div>
+    </header>
+
+    {# ── 1. 전체 사용자 목록 (표 형태) ────────────────────────── #}
+    <table class="user-table">
+        <thead>
+            <tr>
+                <th>아이디</th>
+                <th>역할</th>
+                <th>상태</th>
+                <th>작업</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in user_status %}
+            <tr>
+                <td>
+                    {# 2. 사용자 이름 클릭 → 해당 사용자 기록 조회 #}
+                    {% if u.name != username %}
+                    <a href="{{ url_for('admin_user_records', target=u.name) }}" class="user-link">{{ u.name }}</a>
+                    {% else %}
+                    {{ u.name }}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if u.name == username %}
+                        <span class="badge badge-admin">관리자</span>
+                    {% else %}
+                        <span class="badge">일반</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if u.blocked %}
+                        <span class="badge badge-blocked">차단됨</span>
+                    {% else %}
+                        <span class="badge badge-active">정상</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if u.name != username %}
+                    <div class="action-buttons">
+                        {# 3. 사용자 삭제 #}
+                        <form method="POST" action="{{ url_for('admin_delete', target=u.name) }}" class="inline-form"
+                              onsubmit="return confirm('정말 {{ u.name }} 계정을 삭제하시겠습니까?');">
+                            <button type="submit" class="btn btn-sm btn-red">삭제</button>
+                        </form>
+                        {# 4. 사용자 차단/해제 #}
+                        {% if u.blocked %}
+                        <form method="POST" action="{{ url_for('admin_unblock', target=u.name) }}" class="inline-form">
+                            <button type="submit" class="btn btn-sm btn-green">해제</button>
+                        </form>
+                        {% else %}
+                        <form method="POST" action="{{ url_for('admin_block', target=u.name) }}" class="inline-form"
+                              onsubmit="return confirm('{{ u.name }}을(를) 차단하시겠습니까?');">
+                            <button type="submit" class="btn btn-sm btn-yellow">차단</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# ── 비밀번호 초기화 ─────────────────────────────────────── #}
+    <div class="admin-section">
+        <h2>비밀번호 초기화</h2>
+        <form method="POST" action="{{ url_for('admin_reset_password') }}">
+            <div class="input-row">
+                <select name="username" required>
+                    <option value="">사용자 선택</option>
+                    {% for user in users %}
+                    <option value="{{ user }}">{{ user }}</option>
+                    {% endfor %}
+                </select>
+                <input type="password" name="new_password" placeholder="새 비밀번호 (4자 이상)" required>
+                <button type="submit" class="btn btn-sm">변경</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
